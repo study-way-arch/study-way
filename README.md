@@ -1,29 +1,27 @@
-# study-way
-STUDY WAY Education Center Website
+# STUDY WAY — Flask
 
-from flask import Flask, render_template
+## Запуск на компьютере
 
-app = Flask(__name__)
+1. Установите Python 3.
+2. Откройте терминал в папке проекта.
+3. Установите зависимости:
 
-# Главная страница STUDY WAY
-@app.route("/")
-def home():
-    return render_template("index.html")
+   ```bash
+   pip install -r requirements.txt
+   ```
 
+4. Запустите сайт:
 
-# Страница проверки работы сайта
-@app.route("/status")
-def status():
-    return {
-        "website": "STUDY WAY",
-        "status": "online",
-        "message": "Сайт работает успешно!"
-    }
+   ```bash
+   python app.py
+   ```
 
+5. Откройте в браузере: http://127.0.0.1:5000
 
-if __name__ == "__main__":
-    app.run(
-        host="127.0.0.1",
-        port=5000,
-        debug=True
-    )
+## Важно
+
+Этот проект запускается через Flask локально. GitHub Pages не запускает Python/Flask.
+Для публикации Flask-сайта нужен хостинг, который поддерживает Python (например, Render или другой
+Python-хостинг). Текущая админ-панель внутри HTML остаётся демонстрационной: настройки хранятся
+в браузере, а не в общей защищённой базе данных. Не используйте её для настоящих паролей или
+конфиденциальных данных.
